@@ -1,0 +1,134 @@
+{
+  "documents": [
+    {
+      "id": "d1",
+      "text": "Travel expense claims require a receipt and manager approval."
+    },
+    {
+      "id": "d2",
+      "text": "New employees complete security induction and access training."
+    },
+    {
+      "id": "d3",
+      "text": "Leave requests require approval from the team lead."
+    },
+    {
+      "id": "d4",
+      "text": "The password reset process requires identity verification."
+    },
+    {
+      "id": "d5",
+      "text": "Backups run daily; recovery is tested each quarter."
+    },
+    {
+      "id": "d6",
+      "text": "Travel bookings require a cost center and itinerary."
+    },
+    {
+      "id": "d7",
+      "text": "Incident response begins with triage and severity classification."
+    },
+    {
+      "id": "d8",
+      "text": "Production deployments require a rollback plan and review."
+    },
+    {
+      "id": "d9",
+      "text": "Emergency incidents use the incident response channel."
+    },
+    {
+      "id": "d10",
+      "text": "Security training is renewed annually."
+    },
+    {
+      "id": "d11",
+      "text": "All approval requests are logged. Approval notifications can be delayed."
+    },
+    {
+      "id": "d12",
+      "text": "An annual security awareness event includes discussion of threats."
+    },
+    {
+      "id": "d13",
+      "text": "The backup policy describes recovery. Recovery documentation includes the recovery test procedure."
+    }
+  ],
+  "queries": [
+    {
+      "query": "travel receipt approval",
+      "relevant": [
+        "d1"
+      ]
+    },
+    {
+      "query": "security training",
+      "relevant": [
+        "d2",
+        "d10"
+      ]
+    },
+    {
+      "query": "identity verification password",
+      "relevant": [
+        "d4"
+      ]
+    },
+    {
+      "query": "incident response",
+      "relevant": [
+        "d7",
+        "d9"
+      ]
+    },
+    {
+      "query": "rollback review",
+      "relevant": [
+        "d8"
+      ]
+    },
+    {
+      "query": "travel cost center itinerary",
+      "relevant": [
+        "d6"
+      ]
+    },
+    {
+      "query": "recovery backups",
+      "relevant": [
+        "d5"
+      ]
+    },
+    {
+      "query": "leave approval team lead",
+      "relevant": [
+        "d3"
+      ]
+    },
+    {
+      "query": "vacation authorization",
+      "relevant": [
+        "d3"
+      ]
+    },
+    {
+      "query": "restore snapshots after data loss",
+      "relevant": [
+        "d5",
+        "d13"
+      ]
+    },
+    {
+      "query": "approval travel claim",
+      "relevant": [
+        "d1"
+      ]
+    },
+    {
+      "query": "security incident response",
+      "relevant": [
+        "d7",
+        "d9"
+      ]
+    }
+  ]
+}

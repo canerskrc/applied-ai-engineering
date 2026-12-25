@@ -1,0 +1,12 @@
+{
+  "policy": [
+    {"id":"P01","scope":"staff","text":"Password reset requests require identity verification by service desk."},
+    {"id":"P02","scope":"staff","text":"Travel reimbursement requires a receipt and manager approval."},
+    {"id":"P03","scope":"restricted","text":"Privileged password reset requires security team approval."}
+  ],
+  "stages":[{"stage":"pasteurizer","kg_per_hour":2000},{"stage":"packer","kg_per_hour":1500},{"stage":"cooler","kg_per_hour":1800}],
+  "insurance":[{"deductible":500,"limit":100000,"currency":"EUR"},{"deductible":750,"limit":100000}],
+  "budget":[{"category":"hosting","planned":"1000.00","actual":"1225.00"},{"category":"training","planned":"0","actual":"50.00"}],
+  "customers":[{"id":"C1","email":"sample@example.test"},{"id":"C1","email":null},{"id":"C2","email":"two@example.test"}],
+  "logs":[{"id":"L1","status":"ok","latency_ms":80},{"id":"L2","status":"error","latency_ms":30},{"id":"L3","status":"ok","latency_ms":1100}]
+}

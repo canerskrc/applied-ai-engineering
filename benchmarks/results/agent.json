@@ -1,0 +1,27 @@
+[
+  {
+    "scenario": "completion",
+    "expected": "COMPLETED",
+    "actual": "COMPLETED"
+  },
+  {
+    "scenario": "unknown",
+    "expected": "DENIED",
+    "actual": "DENIED"
+  },
+  {
+    "scenario": "bad_type",
+    "expected": "INVALID_ARGUMENTS",
+    "actual": "INVALID_ARGUMENTS"
+  },
+  {
+    "scenario": "loop",
+    "expected": "STEP_LIMIT",
+    "actual": "STEP_LIMIT"
+  },
+  {
+    "scenario": "malformed",
+    "expected": "INVALID_ACTION",
+    "actual": "INVALID_ACTION"
+  }
+]

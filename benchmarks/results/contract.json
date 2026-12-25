@@ -1,0 +1,27 @@
+[
+  {
+    "input": "{\"id\":\"a\",\"count\":2}",
+    "expected": true,
+    "accepted": true
+  },
+  {
+    "input": "{\"id\":\"a\"}",
+    "expected": false,
+    "accepted": false
+  },
+  {
+    "input": "{\"id\":\"a\",\"count\":true}",
+    "expected": false,
+    "accepted": false
+  },
+  {
+    "input": "not json",
+    "expected": false,
+    "accepted": false
+  },
+  {
+    "input": "{\"id\":\"a\",\"count\":2,\"extra\":0}",
+    "expected": false,
+    "accepted": false
+  }
+]
