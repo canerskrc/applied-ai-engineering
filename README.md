@@ -1,107 +1,61 @@
 # Applied AI Engineering
 
-[Türkçe](README.tr.md) · [Start here](START_HERE.md) · [Contribute](CONTRIBUTING.md)
+**Learn AI. Build systems. Verify everything.**
 
-**A working reference for building AI applications that can be tested, debugged and maintained.**
+Yapay zekâyı ilk kez kullanmaktan güvenilir sistemler geliştirmeye kadar uzanan açık, uygulamalı bir öğrenme ortamı. Hazır prompt ezberletmek yerine problem tanımlamayı, yöntem seçmeyi, çözüm geliştirmeyi ve ölçmeyi öğretir.
 
-A useful answer is not enough. An AI system must also deal with missing evidence, invalid tool calls, stale data and unavailable dependencies. This repository collects small examples of those problems and the engineering choices that address them.
+[English README](README.en.md) · [Başlangıç rehberi](START_HERE.md) · [İnteraktif HTML](docs/index.html) · [Öğrenme yolları](learning/README.md) · [Vaka laboratuvarı](case-lab/README.md)
 
-Start with a prompt, an architecture decision or a failing test. The Python examples use the standard library; a few optional experiments connect to a locally installed model.
+## v0.3.0 — Learning & Engineering Platform
 
-## Start in under a minute
+- **9 öğrenme yolu / 52 çift dilli ders:** AI Foundations, Prompt Engineering, Context & RAG, Applied AI & Workflows, Agent Engineering, Reliable AI Systems, Research Lab, FDE, GEO.
+- **40 sentetik vaka:** problem, girdi, görev, kademeli ipucu, kabul ölçütü ve referans çözüm. Önce kendi çözümünü geliştir.
+- **Karar Atlası:** ne öğrenmeli, hangi mimari seçilmeli? En sade işe yarayan çözümden başla.
+- **Agent Lab:** tool calling, policy, state, retrieval config, skills, MCP, planner/executor, approval, budget, trace, çoklu Agent.
+- **FDE:** keşif, kapsam, entegrasyon, pilot, ölçüm ve devir.
+- **GEO:** içerik/varlık, kaynak, retrieval, şema ve görünürlük deneyleri.
+- **Prompt Experiment Lab, Failure Lab, Career Atlas ve Instructor Mode.**
+- Önceki **74 prompt şablonu**, skill'ler, 153 referans kaynağı ve örnek Python kodları korunur; yeni ders/vaka içeriği ve arayüz EN/TR.
 
-Python 3.10 or later. From the repository root:
+## Kurulum
+
+HTML'yi doğrudan aç veya statik servis üzerinden aç:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Tarayıcıda `http://localhost:8000`. Harici API çağrısı yok; HTML tek dosya çalışır. Öğrenme ilerlemesi ve notlar tarayıcıda öz değerlendirme olarak tutulur; hassas veri eklemeyin.
+
+Python 3.10+ ile (temel uygulamalar bağımlılıksız):
 
 ```bash
 python -m unittest discover -s tests -v
-python -m examples.run_cases
-python -m examples.failure_lab
+python -m examples.harness_demo
+python -m examples.fde_pilot
+python -m benchmarks.geo_retrieval
 python -m benchmarks.run
 ```
 
-No account, API key, downloaded model or vector database is required for these commands.
+## Mühendislik modülleri
 
-## What are you trying to do?
+| Alan | Kaynak |
+|---|---|
+| Prompt teknikleri ve becerileri | [Teknikler](prompt-techniques/README.md), [Beceriler](prompt-skills/README.md), [Prompt library](prompts/README.md) |
+| Case prompt workflows | [Case prompts](case-prompts/README.md) |
+| Context ve RAG | [Context](context-engineering/README.md), [RAG](rag-engineering/README.md) |
+| Agent ve skills | [Agent lab](agent-lab/README.md), [Agent notes](agent-engineering/README.md), [Skills](skills/README.md) |
+| FDE ve GEO | [FDE](fde-engineering/README.md), [GEO](geo-engineering/README.md) |
+| Güvenilirlik | [Evaluation](evaluation/README.md), [Failure Lab](failure-lab/README.md), [Production](production/README.md) |
+| Mimari ve Python | [Patterns](patterns/README.md), [Decision Atlas](decision-atlas/README.md), [Cookbook](cookbook/README.md), [Anti-Patterns](anti-patterns/README.md) |
+| Deneyler | [Research to Code](research-to-code/README.md), [Benchmarks](benchmarks/README.md) |
 
-| Goal | Start here |
-| --- | --- |
-| Get consistent, evidence-based model output | [Prompt library](prompts/README.md) · [Evaluation](evaluation/README.md) |
-| Give an agent a reusable procedure | [Agent skills](skills/README.md) |
-| Select the right architecture | [Decision atlas](decision-atlas/README.md) · [Design patterns](patterns/README.md) |
-| Build retrieval and manage evidence | [RAG engineering](rag-engineering/README.md) · [Context engineering](context-engineering/README.md) |
-| Design and constrain tool-using agents | [Agent engineering](agent-engineering/README.md) |
-| Solve a business problem | [Applied cases](cases/README.md) |
-| Investigate a failure | [Failure lab](failure-lab/README.md) · [Anti-patterns](anti-patterns/README.md) |
-| Improve a system before release | [Production engineering](production/README.md) · [Evaluation](evaluation/README.md) |
-| Understand an original research idea | [Research to code](research-to-code/README.md) |
-| Read or run a small implementation | [Python cookbook](cookbook/README.md) · [Core](aae/) |
-| Compare methods on the same inputs | [Benchmarks](benchmarks/README.md) · [Data](datasets/README.md) |
+## Sürdürülebilir içerik
 
-## A few examples
+Core, Conditional, Experimental, Legacy/Deprecated durumları ayırt edilir. Eski teknik sırf yaşından dolayı geçersiz sayılmaz. [Müfredat kaynakları](curriculum/README.md) ve kaynak listesi düzenlenebilir; değerlendirmeleri aynı fixture üzerinde ölç. 2027+ bir tasarım hedefidir, geleceğe dair test veya performans iddiası değildir.
 
-### Do not use an agent for arithmetic
+Yeni platform yerel, mock ve sentetik örneklerle çalışır. Gerçek model performansı, internet arama görünürlüğü ve production uygunluğu bu deneylerle kanıtlanmış değildir. [Doğrulama kapsamı](docs/validation.md).
 
-The manufacturing case calculates output with ordinary code, then hands verified figures to a model for explanation.
+## Katkı
 
-```python
-from aae.cases import bottleneck
-
-stages = [
-    {"stage": "pasteurizer", "kg_per_hour": 2000},
-    {"stage": "packer", "kg_per_hour": 1500},
-]
-print(bottleneck(stages, hours=8))
-# {'stage': 'packer', 'capacity_kg': 12000}
-```
-
-See [production capacity](cases/production-capacity/README.md) for the assumptions that make this calculation valid.
-
-### A tool request is not permission
-
-The runtime validates tool names and arguments outside the model, and stops after a bounded number of steps.
-
-```python
-from aae.agent import Tool, run_agent
-
-tools = [Tool("double", lambda x: x * 2, {"x": int})]
-result = run_agent(lambda history: {"tool": "delete", "args": {}}, tools)
-assert result["status"] == "DENIED"
-```
-
-See [the runtime](aae/agent.py) and [failure lab](failure-lab/README.md).
-
-### Measure the retrieval before adding a generator
-
-The first offline fixture compares two lexical rankers on 13 synthetic records and 12 labeled queries. Some queries deliberately use different vocabulary from the expected documents.
-
-| Method | Precision@3 | Recall@3 | MRR@3 | nDCG@3 |
-| --- | ---: | ---: | ---: | ---: |
-| Term overlap | 0.3611 | 0.8333 | 0.8333 | 0.8333 |
-| BM25 | 0.3611 | 0.8333 | 0.8333 | 0.8333 |
-
-Both methods miss the synonym-heavy queries. Neither wins on this fixture. See the [recorded per-query results](benchmarks/results/retrieval.json), rather than treating aggregate numbers as model accuracy.
-
-## Optional: use a local language model
-
-Install and start Ollama separately and select a model already installed on your machine.
-
-```bash
-python -m examples.local_rag --model YOUR_INSTALLED_MODEL --question "What requires a receipt?"
-python -m examples.local_agent --model YOUR_INSTALLED_MODEL
-```
-
-The local adapter uses the [Ollama generate endpoint](https://docs.ollama.com/api/generate). Replace the model placeholder before running. The model examples use a real local endpoint when available, but are not part of the offline test suite. The scripted agent is not a model evaluation; a lexical retriever is not a semantic retriever. Read the limitation notes before extending the examples.
-
-## Scope
-
-The repository includes original synthetic datasets, small Python mechanisms, reusable procedures and practical notes. It does not contain client data, production credentials, an enterprise-ready agent platform or a model leaderboard.
-
-- [How to contribute](CONTRIBUTING.md)
-- [Templates](templates/README.md)
-- [Release notes](CHANGELOG.md)
-- [Maintainer guide](docs/maintainer-guide.md)
-- [Release verification](docs/validation.md)
-- [Roadmap](ROADMAP.md)
-- [Security](SECURITY.md)
-
-Maintained by Caner Sekerci and contributors. [MIT license](LICENSE).
+[CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [Roadmap](ROADMAP.md) · [License](LICENSE)
